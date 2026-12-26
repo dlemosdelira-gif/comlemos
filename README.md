@@ -52,6 +52,10 @@ service cloud.firestore {
 
 Se um dia quiser restringir o acesso, é possível adicionar login simples (nome + senha), do jeito que foi feito no app de orçamento pessoal.
 
+## Carregamento e erros
+
+Se o Firestore demorar demais ou falhar ao carregar (sem internet, instabilidade, etc.), a tela mostra um aviso visível com um botão "Recarregar", em vez de ficar em branco sem explicação.
+
 ## Próximos módulos planejados
 
 - Contas a pagar / fornecedores
