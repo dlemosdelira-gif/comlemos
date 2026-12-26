@@ -109,6 +109,34 @@
     font-weight: 800;
     color: var(--danger);
   }
+  .banner {
+    margin: 0 16px 12px 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .banner-error {
+    background: #fee2e2;
+    color: var(--danger);
+  }
+  .banner-error button {
+    display: block;
+    margin-top: 8px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    background: var(--danger);
+    color: white;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .banner-loading {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    text-align: center;
+  }
   .empty {
     text-align: center;
     color: var(--muted);
@@ -382,6 +410,7 @@
 </div>
 
 <main>
+  <div id="loadBanner"></div>
   <div class="summary-card">
     <div class="label">Total a receber</div>
     <div class="value" id="totalReceber">R$ 0,00</div>
@@ -738,16 +767,32 @@ searchEl.addEventListener('input', (e) => {
 
 renderList();
 
+let _clientsLoaded = false;
+let _movsLoaded = false;
+function _checkBothLoaded() {
+  if (_clientsLoaded && _movsLoaded) markLoaded();
+}
+
 clientsCol.onSnapshot(snapshot => {
   clients = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
   renderList();
   if (detailOverlay.classList.contains('open')) renderDetail();
+  _clientsLoaded = true;
+  _checkBothLoaded();
+}, err => {
+  console.error('Erro ao carregar clientes:', err);
+  showLoadError(err.message);
 });
 
 movsCol.onSnapshot(snapshot => {
   movs = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
   renderList();
   if (detailOverlay.classList.contains('open')) renderDetail();
+  _movsLoaded = true;
+  _checkBothLoaded();
+}, err => {
+  console.error('Erro ao carregar movimentações:', err);
+  showLoadError(err.message);
 });
 </script>
 </body>
