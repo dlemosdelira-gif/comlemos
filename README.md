@@ -26,6 +26,8 @@ App simples para o controle do negócio (loja + distribuição para bares/mercad
 
 - Cadastro de cliente (nome, endereço, telefone)
 - Lançamento de "compra fiado" (aumenta a dívida) e "pagamento" (reduz a dívida)
+- "Novo Pedido": monta o pedido escolhendo produtos e quantidade do catálogo (preço de venda já cadastrado), lança o total como fiado e já abre o WhatsApp do cliente com o pedido pronto para enviar — tudo em um só toque
+- Botão para chamar o cliente no WhatsApp (quando o telefone está cadastrado)
 - Saldo devedor calculado automaticamente por cliente, lista ordenada por quem deve mais
 - Histórico completo de movimentações por cliente
 - Card com o total a receber de todos os clientes
